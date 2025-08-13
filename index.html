@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="موقع شركة المصريين لبيع جميع الادوات الكهربائية">
+    <meta n
+    ame="keywords" content="المصريين , اجهزة كهربائية , جهاز عروسه ,hgd,l hgshfu">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+      
+     
+      
+      
+
+  
+     .abdo{
+
+   
+    border-radius: 10px;
+    box-shadow: 10px 10px 20px 5px rgb(3, 174, 212);
+
+    }
+
+    .btn:hover{
+        transform: scale(1.1,1.2);
+        transition: 500ms;
+    }
+    .car{
+      box-shadow: 10px 10px 20px 5px rgb(3, 174, 212)
+      
+
+    }
+    .scroll{
+      overflow: scroll;
+      height: 300px;
+      border-radius: 10px;
+    }
+    
+  .bob{
+    box-shadow: 10px 10px 20px 5px rgb(195, 239, 107)
+  }
+  .bebo{
+    font-size: 30px;
+    text-shadow: 10px 10px 10px rgb(133, 18, 99);
+    color:red;
+  }
+  .gool{
+    background-image: linear-gradient( 180deg, red, blue);
+    height: 100vh;
+    width: 100%;
+  }
+
+
+    </style>
+</head>
+<body class="bg-info-subtle">
+  
+       <div id="app" >     
+  
+        
+        
+        <!-- start nav -->
+        <nav class="navbar   mt-2 abdo container km ">
+            <div class="container ">
+              <button class="  btn btn-success      " @click="isCartActive=false">porducts</button>
+              <button class="btn btn-info  text-light    "  @click="isCartActive=true">CaRt</button>
+            </div>
+          </nav>
+            <!-- end nav -->
+             <!-- start pro-->
+            <div class="container  ">
+             
+             <!--start product-->
+             <div class="row mt5 "     v-if="!isCartActive"       >
+                   <div class="col col-4  "  v-for= "products in products"  data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+                    <div class="card  car mt-5 scroll  w-100 h5 "    style="width: 18rem;">
+                    <img :src="products.image" class="card-img-top" style="width: 80px;height: 60px;" alt="">
+                    <div class="card-body">
+                      <h5 class="card-title  ">{{products.title}}</h5>
+                      <p class="card-text ">{{products.description}}</p>
+                      <button  class="btn btn-primary" @click="AddToCart(products)" :disabled="products.stock==0">Add To Cart</button>
+                       <div class="btn btn-info ms-3">stock:{{products.stock}}</div>
+                    </div>
+                  </div>
+                </div>
+             </div>
+             <!--end product-->
+
+
+
+            <!--start cart-->
+            <div class="container" v-if="isCartActive">
+              <div class=" mt-5  alert alert-warning bob text-center"  v-if="cart.length==0"><span class="bebo  animate__animated animate__bounceOut   animate__infinite	infinite    animate__slow 500ms">NO Products IN CART</span></div>
+              <table v-if="cart.length!=0" class="table table-bordered table-hover table-stripd mt-5">
+
+                <tr>
+                  <th>id</th>
+                  <th>name</th>
+                  <th>img</th>
+                  <th>price</th>
+                  <th>quantity</th>
+                  <th>controls</th>
+                  <th>EDit</th>
+                  <th>total</th>
+                </tr>
+                
+                <tr v-for="(item, index) in cart" :key="item.product.id">
+                  <td>{{ item.product.id }}</td>
+                  <td>{{ item.product.title }}</td>
+                  <td><img :src="item.product.image" style="width: 50px; height: 50px;"></td>
+                  <td>{{ item.product.price }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>
+                    <button class="btn btn-danger" @click="deletetoCart(item)">REMOVE</button>
+                    
+                    
+                  </td>
+                  <td><button class="btn btn-warning" @click="decreaseQuantity(index)">EDIT</button></td>
+                  <td><button class="btn btn-success"  @click="showTotal(item)">TOTAL</button></td>
+                </tr>
+      
+      
+                  </table>
+            </div>
+         
+            <!--end cart-->
+
+            </div>
+            <!-- end pro-->
+        </div>
+   
+
+
+
+
+
+
+
+
+
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/vue.js"></script>
+   <!-- <script  src="js/vue.runtime.global.prod.js"></script> -->
+   <script src="js/products.js"></script>
+   <script src="js/main.js"></script>
+   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+   
+  
+ <script>  AOS.init();</script>
+</body>
+</html>
